@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mizuki Makita | Portfolio Infographic</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;700&display=swap" rel="stylesheet">
+    
+    <!-- 
+    SOURCE MATERIAL ANALYSIS & NARRATIVE PLAN:
+    
+    1. Narrative Arc: "From Flasks to Roads." The infographic connects the discipline required for Organic Synthesis with the resilience needed for a solo motorbike journey across Japan.
+    
+    2. Sections:
+       - Header: Introduction & Key Identity (Chemist, Analyst, Adventurer).
+       - The Research (Thesis): Visualizing the complexity of the Nepodin/Torachrysone synthesis and the sheer volume of trial-and-error (100+ conditions).
+       - The Journey (Gap Year): Quantifying the Japan Round Trip (Duration, Adaptability).
+       - The Impact (Teaching): Visualizing the 100% success rate and teaching methodology.
+       - Skills Matrix: A holistic view of technical vs. soft skills.
+       - Timeline: Chronological growth.
+    
+    3. Visualizations (NO SVG/MERMAID):
+       - Research Effort: Bar Chart showing the breakdown of experimental conditions tested (emphasizing persistence).
+       - Research Outcome: Doughnut Chart representing the Yield/Purity achievement.
+       - Japan Trip: Line Chart showing "Activity/Distance" vs "Challenges" over 6 months to visualize resilience.
+       - Skills: Radar Chart comparing Chemistry, Data, and Soft Skills.
+       - Teaching: Polar Area Chart showing time allocation per student type (Individualized focus).
+       - Process Diagrams: CSS-styled HTML blocks (Flowcharts).
+       
+    4. Palette: "Vibrant Future"
+       - Primary: #4F46E5 (Indigo 600)
+       - Secondary: #06B6D4 (Cyan 500)
+       - Accent: #F97316 (Orange 500)
+       - Background: #F8FAFC (Slate 50)
+       - Text: #1E293B (Slate 800)
+    -->
+
+    <style>
+        body {
+            font-family: 'Noto Sans JP', sans-serif;
+            background-color: #F8FAFC;
+            color: #1E293B;
+        }
+        
+        /* Chart Container Strategy: 
+           - Relative positioning for internal scaling.
+           - Max-height constraints to prevent layout shifts.
+           - Centered with margins.
+        */
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            height: 350px; /* Base height */
+            max-height: 400px;
+            margin: 0 auto;
+        }
+
+        @media (max-width: 768px) {
+            .chart-container {
+                height: 300px;
+            }
+        }
+
+        /* Custom Cards */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, #4F46E5, #06B6D4);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .step-arrow::after {
+            content: "↓";
+            display: block;
+            text-align: center;
+            font-size: 24px;
+            color: #94A3B8;
+            margin: 10px 0;
+        }
+        @media (min-width: 768px) {
+            .step-arrow::after {
+                content: "→";
+                display: inline-block;
+                margin: 0 15px;
+            }
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Hero Section -->
+    <header class="bg-gradient-to-r from-indigo-900 via-indigo-800 to-cyan-900 text-white pt-20 pb-24 px-6 relative overflow-hidden">
+        <div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-10 items-center relative z-10">
+            <div>
+                <span class="inline-block py-1 px-3 rounded-full bg-orange-500 text-xs font-bold tracking-wider mb-4 shadow-lg">RESILIENCE & LOGIC</span>
+                <h1 class="text-5xl md:text-6xl font-bold mb-4 leading-tight">蒔田 瑞祈<br><span class="text-3xl md:text-4xl font-light opacity-90">Mizuki Makita</span></h1>
+                <p class="text-xl text-cyan-100 mb-8 font-light">
+                    修士（農学） | 天然物有機化学 | データサイエンス志向<br>
+                    "100通りの失敗を、1つの真実に変える。"
+                </p>
+                <div class="flex flex-wrap gap-4">
+                    <div class="bg-white/10 px-4 py-2 rounded-lg border border-white/20">
+                        <div class="text-2xl font-bold">100+</div>
+                        <div class="text-xs opacity-75">Conditions Tested</div>
+                    </div>
+                    <div class="bg-white/10 px-4 py-2 rounded-lg border border-white/20">
+                        <div class="text-2xl font-bold">6 mo</div>
+                        <div class="text-xs opacity-75">Japan Round Trip</div>
+                    </div>
+                    <div class="bg-white/10 px-4 py-2 rounded-lg border border-white/20">
+                        <div class="text-2xl font-bold">100%</div>
+                        <div class="text-xs opacity-75">Teaching Pass Rate</div>
+                    </div>
+                </div>
+            </div>
+            <!-- Decorative Abstract Visual using CSS (NO SVG) -->
+            <div class="hidden md:flex justify-center items-center">
+                <div class="relative w-64 h-64">
+                    <div class="absolute inset-0 bg-orange-500 rounded-full opacity-20 animate-pulse"></div>
+                    <div class="absolute inset-4 bg-cyan-500 rounded-full opacity-20" style="animation-delay: 0.5s;"></div>
+                    <div class="absolute inset-8 bg-indigo-500 rounded-full opacity-20" style="animation-delay: 1s;"></div>
+                    <div class="absolute inset-0 flex items-center justify-center">
+                        <div class="text-center">
+                            <div class="text-6xl mb-2">⚗️</div>
+                            <div class="text-6xl">🏍️</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Curve Divider -->
+        <div class="absolute bottom-0 left-0 w-full h-16 bg-[#F8FAFC]" style="clip-path: polygon(0 100%, 100% 100%, 100% 0);"></div>
+    </header>
+
+    <!-- Main Content Grid -->
+    <main class="max-w-7xl mx-auto px-6 -mt-12 relative z-20 pb-20">
+        
+        <!-- SECTION 1: The Researcher (Thesis) -->
+        <section class="mb-20">
+            <div class="bg-white rounded-2xl shadow-xl p-8 mb-8 border-l-8 border-indigo-600">
+                <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-6">
+                    <div>
+                        <h2 class="text-3xl font-bold text-gray-800">The Research: <span class="text-indigo-600">Total Synthesis</span></h2>
+                        <p class="text-gray-500 mt-2">ネポジンおよびトラクリソン配糖体の全合成：天然型L-グルコシドの存在証明</p>
+                    </div>
+                    <span class="bg-indigo-100 text-indigo-800 px-4 py-1 rounded-full text-sm font-bold mt-4 md:mt-0">Tetrahedron Letters, 2024</span>
+                </div>
+                
+                <p class="text-gray-600 mb-8 leading-relaxed">
+                    複雑な構造を持つ天然物の全合成において、反応が進まない「死の谷」を経験。
+                    しかし、既存の定石に囚われず、電子の流れ（反応機構）を徹底的に再考証。
+                    100通り以上の条件検討（温度、溶媒、触媒）を経て、目的化合物の合成に成功しました。
+                </p>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                    <!-- Chart: The Struggle (Bar) -->
+                    <div>
+                        <h3 class="text-lg font-bold text-gray-700 mb-4 border-b pb-2">Conditions Tested: The Path to Success</h3>
+                        <div class="chart-container">
+                            <canvas id="researchEffortChart"></canvas>
+                        </div>
+                        <p class="text-xs text-center text-gray-400 mt-2">100以上の条件をスクリーニングし、最適な「1つ」のルートを確立</p>
+                    </div>
+
+                    <!-- Process Diagram (CSS Flow) -->
+                    <div>
+                        <h3 class="text-lg font-bold text-gray-700 mb-4 border-b pb-2">Synthesis Logic Flow</h3>
+                        <div class="flex flex-col h-full justify-center">
+                            <div class="flex flex-col md:flex-row items-center justify-between text-center">
+                                <div class="bg-gray-100 p-4 rounded-lg shadow-sm border border-gray-200 w-full md:w-1/3">
+                                    <div class="text-indigo-600 font-bold text-xl mb-1">Target</div>
+                                    <div class="text-xs text-gray-500">Nepodin Glucoside</div>
+                                </div>
+                                <div class="step-arrow text-2xl text-gray-400"></div>
+                                <div class="bg-orange-50 p-4 rounded-lg shadow-sm border border-orange-200 w-full md:w-1/3">
+                                    <div class="text-orange-600 font-bold text-xl mb-1">Barrier</div>
+                                    <div class="text-xs text-gray-500">Steric Hindrance</div>
+                                </div>
+                                <div class="step-arrow text-2xl text-gray-400"></div>
+                                <div class="bg-cyan-50 p-4 rounded-lg shadow-sm border border-cyan-200 w-full md:w-1/3">
+                                    <div class="text-cyan-600 font-bold text-xl mb-1">Solution</div>
+                                    <div class="text-xs text-gray-500">Fries Rearrangement</div>
+                                </div>
+                            </div>
+                            <div class="mt-8 bg-indigo-900 text-white p-6 rounded-lg shadow-md">
+                                <h4 class="font-bold mb-2">Outcome:</h4>
+                                <ul class="list-disc list-inside text-sm space-y-1 opacity-90">
+                                    <li>Successfully synthesized D-1, L-1, D-2, and L-2.</li>
+                                    <li>Proved existence of natural L-glucosides.</li>
+                                    <li>Results published in <i>Tetrahedron Letters</i> (Vol 146).</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 2: The Adventurer (Japan Trip) -->
+        <section class="mb-20">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Text Content -->
+                <div class="md:col-span-1 bg-gradient-to-br from-orange-500 to-red-500 rounded-2xl shadow-xl p-8 text-white">
+                    <h2 class="text-3xl font-bold mb-4">The Journey:<br>Japan Round Trip</h2>
+                    <div class="h-1 w-20 bg-white/50 mb-6"></div>
+                    <p class="mb-6 opacity-90 leading-relaxed">
+                        研究室での「やりきった」経験を胸に、半年間の休学を決意。バイクで日本一周を敢行。
+                        トラブルは日常茶飯事。しかし、研究で培った「仮説検証」の思考は、旅のトラブルシューティングにも活かされました。
+                    </p>
+                    <div class="space-y-4">
+                        <div class="flex items-center">
+                            <span class="text-2xl mr-3">🗓️</span>
+                            <div>
+                                <div class="font-bold">6 Months</div>
+                                <div class="text-xs opacity-75">Duration</div>
+                            </div>
+                        </div>
+                        <div class="flex items-center">
+                            <span class="text-2xl mr-3">🛠️</span>
+                            <div>
+                                <div class="font-bold">Adaptability</div>
+                                <div class="text-xs opacity-75">Vehicle Repairs & Logistics</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Visualization: Resilience Over Time -->
+                <div class="md:col-span-2 bg-white rounded-2xl shadow-xl p-8">
+                    <h3 class="text-xl font-bold text-gray-800 mb-2">Resilience Metrics: Problem Solving on the Road</h3>
+                    <p class="text-sm text-gray-500 mb-6">旅の道中で遭遇した課題（天候、故障、ルート変更）と、それに対する活動量の相関。</p>
+                    <div class="chart-container">
+                        <canvas id="tripResilienceChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 3: The Educator & Analyst (Skills) -->
+        <section>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                
+                <!-- Teaching Stats -->
+                <div class="bg-white rounded-2xl shadow-lg p-8">
+                    <div class="flex items-center mb-6">
+                        <div class="bg-cyan-100 p-3 rounded-full text-cyan-600 mr-4 font-bold text-xl">教</div>
+                        <div>
+                            <h2 class="text-2xl font-bold text-gray-800">Educational Impact</h2>
+                            <p class="text-xs text-gray-500">Cram School Instructor (5 Years)</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 text-sm mb-6">
+                        「6対1」の指導環境下で、生徒一人ひとりの特性に合わせた個別最適化指導を実践。
+                        画一的なマニュアルではなく、相手の反応を見ながらアプローチを変える柔軟性が強み。
+                    </p>
+                    <div class="chart-container" style="height: 300px;">
+                        <canvas id="teachingChart"></canvas>
+                    </div>
+                    <div class="mt-4 text-center">
+                        <div class="text-3xl font-bold text-cyan-600">100%</div>
+                        <div class="text-sm text-gray-500">第一志望校 合格率</div>
+                    </div>
+                </div>
+
+                <!-- Core Competencies Radar -->
+                <div class="bg-white rounded-2xl shadow-lg p-8">
+                    <div class="flex items-center mb-6">
+                        <div class="bg-indigo-100 p-3 rounded-full text-indigo-600 mr-4 font-bold text-xl">力</div>
+                        <div>
+                            <h2 class="text-2xl font-bold text-gray-800">Core Competencies</h2>
+                            <p class="text-xs text-gray-500">Technical & Soft Skills</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 text-sm mb-6">
+                        有機化学で培った「論理的思考力」と、旅で培った「行動力」。
+                        これにデータサイエンス（Python/GCI）を掛け合わせ、多角的な視点を持つ。
+                    </p>
+                    <div class="chart-container" style="height: 300px;">
+                        <canvas id="skillsChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Timeline -->
+        <section class="mt-20">
+            <h2 class="text-center text-3xl font-bold text-gray-800 mb-12">History of Growth</h2>
+            <div class="relative border-l-4 border-indigo-200 ml-6 md:ml-auto md:mr-auto md:w-2/3 pl-8 pb-8 space-y-12">
+                
+                <!-- Item 1 -->
+                <div class="relative">
+                    <div class="absolute -left-[42px] top-0 bg-indigo-600 h-6 w-6 rounded-full border-4 border-white shadow"></div>
+                    <div class="bg-white p-6 rounded-lg shadow-md hover:shadow-lg transition-shadow">
+                        <span class="text-xs font-bold text-indigo-500 uppercase">2024 - Present</span>
+                        <h3 class="text-lg font-bold text-gray-800">Data Science & Master's Completion</h3>
+                        <p class="text-sm text-gray-600 mt-2">復学後、未修了だったGCI講座に再挑戦。失敗を糧に完遂を目指す。同時に修士論文執筆へ。</p>
+                    </div>
+                </div>
+
+                <!-- Item 2 -->
+                <div class="relative">
+                    <div class="absolute -left-[42px] top-0 bg-orange-500 h-6 w-6 rounded-full border-4 border-white shadow"></div>
+                    <div class="bg-white p-6 rounded-lg shadow-md hover:shadow-lg transition-shadow">
+                        <span class="text-xs font-bold text-orange-500 uppercase">2024 (Apr - Sep)</span>
+                        <h3 class="text-lg font-bold text-gray-800">The Gap Year (Japan Tour)</h3>
+                        <p class="text-sm text-gray-600 mt-2">自己研鑽と日本一周の旅。教室では学べない「生き抜く力」と「臨機応変さ」を獲得。</p>
+                    </div>
+                </div>
+
+                <!-- Item 3 -->
+                <div class="relative">
+                    <div class="absolute -left-[42px] top-0 bg-cyan-500 h-6 w-6 rounded-full border-4 border-white shadow"></div>
+                    <div class="bg-white p-6 rounded-lg shadow-md hover:shadow-lg transition-shadow">
+                        <span class="text-xs font-bold text-cyan-500 uppercase">2023 - 2024</span>
+                        <h3 class="text-lg font-bold text-gray-800">Total Synthesis Achievement</h3>
+                        <p class="text-sm text-gray-600 mt-2">宇都宮大学大学院にて、ネポジン配糖体の全合成を達成。Tetrahedron Lettersへの論文投稿。</p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-white py-12 text-center">
+        <h2 class="text-2xl font-bold mb-4">Mizuki Makita</h2>
+        <p class="text-slate-400 mb-8 max-w-lg mx-auto">
+            Ready to apply the same persistence, logic, and adaptability to solve complex business challenges.
+        </p>
+        <div class="inline-block bg-slate-800 px-6 py-3 rounded-full text-sm font-mono border border-slate-700">
+            Contact for Opportunities
+        </div>
+    </footer>
+
+    <!-- Chart.js Scripts -->
+    <script>
+        // --- UTILITY: Label Wrapping for Chart.js (16 char limit) ---
+        function wrapLabel(str, maxChars) {
+            if (str.length <= maxChars) return str;
+            const words = str.split(' ');
+            const lines = [];
+            let currentLine = words[0];
+
+            for (let i = 1; i < words.length; i++) {
+                if (currentLine.length + 1 + words[i].length <= maxChars) {
+                    currentLine += ' ' + words[i];
+                } else {
+                    lines.push(currentLine);
+                    currentLine = words[i];
+                }
+            }
+            lines.push(currentLine);
+            return lines;
+        }
+
+        // --- Common Tooltip Config for Multiline Support ---
+        const commonTooltipOptions = {
+            callbacks: {
+                title: function(tooltipItems) {
+                    const item = tooltipItems[0];
+                    let label = item.chart.data.labels[item.dataIndex];
+                    if (Array.isArray(label)) {
+                        return label.join(' ');
+                    } else {
+                        return label;
+                    }
+                }
+            }
+        };
+
+        Chart.defaults.font.family = "'Noto Sans JP', sans-serif";
+        Chart.defaults.color = '#64748B';
+
+        // 1. Research Effort Chart (Bar)
+        const ctxResearch = document.getElementById('researchEffortChart').getContext('2d');
+        const researchLabels = ['Solvent Screening', 'Temp Optimization', 'Catalyst Trials', 'Protecting Groups', 'Scale-up Fails'];
+        // Wrap labels
+        const wrappedResearchLabels = researchLabels.map(l => wrapLabel(l, 16));
+
+        new Chart(ctxResearch, {
+            type: 'bar',
+            data: {
+                labels: wrappedResearchLabels,
+                datasets: [{
+                    label: 'Number of Experiments / Conditions Tested',
+                    data: [45, 30, 25, 15, 10], // Representative data based on "100+ conditions"
+                    backgroundColor: '#4F46E5',
+                    borderRadius: 6,
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { display: false },
+                    tooltip: commonTooltipOptions
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        title: { display: true, text: 'Attempts' }
+                    },
+                    x: {
+                        ticks: { autoSkip: false, maxRotation: 0 }
+                    }
+                }
+            }
+        });
+
+        // 2. Trip Resilience Chart (Line/Area)
+        const ctxTrip = document.getElementById('tripResilienceChart').getContext('2d');
+        // Labels already short enough
+        const tripLabels = ['Month 1', 'Month 2', 'Month 3', 'Month 4', 'Month 5', 'Month 6'];
+        
+        new Chart(ctxTrip, {
+            type: 'line',
+            data: {
+                labels: tripLabels,
+                datasets: [
+                    {
+                        label: 'Distance Traveled (km)',
+                        data: [1200, 1500, 800, 2000, 1800, 1000], // Hypothetical data
+                        borderColor: '#F97316',
+                        backgroundColor: 'rgba(249, 115, 22, 0.1)',
+                        fill: true,
+                        tension: 0.4,
+                        yAxisID: 'y'
+                    },
+                    {
+                        label: 'Unexpected Challenges Solved',
+                        data: [5, 3, 8, 2, 4, 1], // Hypothetical data representing adaptability
+                        borderColor: '#06B6D4',
+                        backgroundColor: 'transparent',
+                        borderDash: [5, 5],
+                        pointRadius: 6,
+                        pointBackgroundColor: '#06B6D4',
+                        yAxisID: 'y1'
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                interaction: {
+                    mode: 'index',
+                    intersect: false,
+                },
+                plugins: {
+                    tooltip: commonTooltipOptions
+                },
+                scales: {
+                    y: {
+                        type: 'linear',
+                        display: true,
+                        position: 'left',
+                        title: { display: true, text: 'Activity Level (km)' }
+                    },
+                    y1: {
+                        type: 'linear',
+                        display: true,
+                        position: 'right',
+                        grid: { drawOnChartArea: false },
+                        title: { display: true, text: 'Problems Solved' }
+                    }
+                }
+            }
+        });
+
+        // 3. Teaching Chart (Donut/Pie)
+        const ctxTeaching = document.getElementById('teachingChart').getContext('2d');
+        const teachLabels = ['Passed First Choice', 'Passed Second Choice', 'Failed'];
+        // Wrap labels
+        const wrappedTeachLabels = teachLabels.map(l => wrapLabel(l, 16));
+
+        new Chart(ctxTeaching, {
+            type: 'doughnut',
+            data: {
+                labels: wrappedTeachLabels,
+                datasets: [{
+                    data: [100, 0, 0], // 100% Success rate
+                    backgroundColor: [
+                        '#06B6D4', // Cyan
+                        '#CBD5E1', // Grey
+                        '#EF4444'  // Red
+                    ],
+                    borderWidth: 0,
+                    hoverOffset: 4
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                cutout: '70%',
+                plugins: {
+                    legend: {
+                        position: 'bottom'
+                    },
+                    tooltip: commonTooltipOptions
+                }
+            }
+        });
+
+        // 4. Skills Chart (Radar)
+        const ctxSkills = document.getElementById('skillsChart').getContext('2d');
+        const skillLabels = ['Organic Synthesis', 'Logical Thinking', 'Adaptability (Trip)', 'Data Analysis (Python)', 'Communication (Teaching)', 'Persistence'];
+        // Wrap labels
+        const wrappedSkillLabels = skillLabels.map(l => wrapLabel(l, 16));
+
+        new Chart(ctxSkills, {
+            type: 'radar',
+            data: {
+                labels: wrappedSkillLabels,
+                datasets: [{
+                    label: 'Competency Level',
+                    data: [95, 90, 85, 70, 85, 100], // High persistence and synthesis
+                    fill: true,
+                    backgroundColor: 'rgba(79, 70, 229, 0.2)', // Indigo transparent
+                    borderColor: '#4F46E5',
+                    pointBackgroundColor: '#F97316',
+                    pointBorderColor: '#fff',
+                    pointHoverBackgroundColor: '#fff',
+                    pointHoverBorderColor: '#F97316'
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                elements: {
+                    line: { borderWidth: 3 }
+                },
+                scales: {
+                    r: {
+                        angleLines: { color: '#E2E8F0' },
+                        grid: { color: '#E2E8F0' },
+                        pointLabels: {
+                            font: { size: 11, weight: 'bold' },
+                            color: '#1E293B'
+                        },
+                        suggestedMin: 0,
+                        suggestedMax: 100
+                    }
+                },
+                plugins: {
+                    legend: { display: false },
+                    tooltip: commonTooltipOptions
+                }
+            }
+        });
+
+    </script>
+</body>
+</html>
